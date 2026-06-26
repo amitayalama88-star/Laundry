@@ -1,0 +1,21 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: notification-service
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+laundro:
+  orders:
+    base-url: http://order-service
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

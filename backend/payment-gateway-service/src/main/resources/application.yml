@@ -1,0 +1,29 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: payment-gateway-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/laundro_payments?createDatabaseIfNotExist=true&serverTimezone=UTC
+    username: laundro
+    password: laundro-pass
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

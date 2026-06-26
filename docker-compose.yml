@@ -1,0 +1,31 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: laundro-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: laundro-root
+      MYSQL_USER: laundro
+      MYSQL_PASSWORD: laundro-pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - laundro_mysql:/var/lib/mysql
+      - ./infra/mysql/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-ulaundro", "-plaundro-pass"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  eureka:
+    build:
+      context: ./backend
+      dockerfile: discovery-service/Dockerfile
+    container_name: laundro-eureka
+    ports:
+      - "8761:8761"
+    profiles: ["full-stack"]
+
+volumes:
+  laundro_mysql:
+

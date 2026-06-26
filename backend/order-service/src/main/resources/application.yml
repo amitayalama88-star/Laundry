@@ -1,0 +1,39 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: order-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/laundro_orders?createDatabaseIfNotExist=true&serverTimezone=UTC
+    username: laundro
+    password: laundro-pass
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+laundro:
+  operations:
+    zone-id: America/New_York
+  payments:
+    base-url: http://payment-gateway-service
+  notifications:
+    base-url: http://notification-service
+    default-servicer-id: 22222222-2222-4222-8222-222222222222
+    default-vendor-phone: "+15551234567"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
